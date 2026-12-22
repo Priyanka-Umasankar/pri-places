@@ -78,6 +78,41 @@ main{margin-left:78px}
 .ch.cdue{color:var(--red)}
 .ch.cdue i{background:none;border:1.5px solid var(--red);border-radius:2px;width:6px;height:6px}
 .cd .more{font:11px var(--mono);color:var(--dim)}
+.calMode{display:flex;margin-right:18px;padding-right:14px;border-right:1.5px dashed color-mix(in srgb,var(--fg) 22%,transparent)}
+.calNav [aria-pressed=true]{color:var(--fg);box-shadow:inset 0 -2px var(--red)}
+.calWeek{display:none;min-height:0;margin-top:20px}
+.cal.wkm .calMain{grid-template-rows:auto minmax(0,1fr)}
+.cal.wkm .calDow,.cal.wkm .calGrid{display:none}
+.cal.wkm .calWeek{display:block}
+.wk{--g:56px;--L:color-mix(in srgb,var(--fg) 18%,transparent);height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr);border-top:1.5px dashed var(--L);border-bottom:1.5px dashed var(--L)}
+.wh,.wa,.wg{display:grid;grid-template-columns:var(--g) repeat(7,minmax(0,1fr))}
+.wd{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 10px 10px;display:flex;align-items:center;gap:9px;border-left:1.5px dashed var(--L);transition:background .15s}
+.wd small{font:11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.wd .n{font:26px/1 var(--pix);color:var(--fg);min-width:32px;height:32px;display:grid;place-items:center}
+.wd.we .n{color:var(--dim)}
+.wd.today .n{background:var(--red);color:var(--on);border-radius:50%;width:32px;filter:url(#carve)}
+.wd:hover{background:color-mix(in srgb,var(--fg) 4%,transparent)}
+.wd.sel{background:color-mix(in srgb,var(--fg) 8%,transparent)}
+.wd:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.wa{border-top:1.5px dashed var(--L);border-bottom:1.5px dashed var(--L)}
+.wl{font:10px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:8px 8px 6px 0;text-align:right}
+.wac{border-left:1.5px dashed var(--L);padding:4px;display:flex;flex-direction:column;gap:3px;min-width:0;min-height:30px}
+.wb{overflow-y:auto;min-height:0;scrollbar-width:thin;scrollbar-color:var(--dim) transparent}
+.wg{height:calc(var(--H) * var(--rows));position:relative}
+.wt{position:relative}
+.wt span{position:absolute;right:9px;translate:0 -50%;font:10.5px var(--mono);color:var(--dim)}
+.wt span:first-child{translate:0 2px}
+.wcol{position:relative;border-left:1.5px dashed var(--L);background-image:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--fg) 9%,transparent) 0 1px,transparent 1px var(--H));cursor:pointer}
+.wcol.sel{background-color:color-mix(in srgb,var(--fg) 4%,transparent)}
+.wev{all:unset;box-sizing:border-box;position:absolute;overflow:hidden;border-radius:3px;padding:3px 6px;background:color-mix(in srgb,var(--c,var(--red)) 28%,var(--bg));border-left:3px solid var(--c,var(--red));cursor:pointer;display:flex;flex-direction:column;gap:1px;min-height:16px}
+.wev b{font:400 15px/1.1 var(--hand);color:var(--fg);overflow:hidden;text-overflow:ellipsis}
+.wev small{font:10px/1.3 var(--mono);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wev.wc{background:var(--bg);border:1.5px dashed var(--dim)}
+.wev.short{flex-direction:row;align-items:baseline;gap:6px;padding-top:1px}
+.wev:hover{z-index:2;filter:brightness(1.18)}
+.wev:focus-visible{outline:2px solid var(--red);z-index:2}
+.now{position:absolute;left:0;right:0;height:2px;background:var(--red);z-index:3;pointer-events:none}
+.now::before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--red)}
 .calSide{border-left:1.5px dashed color-mix(in srgb,var(--fg) 22%,transparent);padding:30px 26px 20px;display:flex;flex-direction:column;gap:22px;overflow:auto}
 .calDay h3{font:400 46px/1 var(--serif);letter-spacing:-.03em;margin:0}
 .calDay h3 small{display:block;font:19px/1.2 var(--hand);color:var(--dim);letter-spacing:0;margin-top:6px}
@@ -497,10 +532,11 @@ h1{font:400 clamp(48px,6.4vw,92px)/.95 var(--serif);letter-spacing:-.035em;margi
  <div class="calMain">
   <header class="calHead">
    <h2><span id="calM"></span><b id="calY"></b></h2>
-   <div class="calNav"><button type="button" data-cm="-1" aria-label="Previous month">← prev</button><button type="button" data-cm="0">today</button><button type="button" data-cm="1" aria-label="Next month">next →</button></div>
+   <div class="calNav"><span class="calMode" role="group" aria-label="View"><button type="button" data-cmode="month" aria-pressed="true">month</button><button type="button" data-cmode="week" aria-pressed="false">week</button></span><button type="button" data-cm="-1" aria-label="Previous">← prev</button><button type="button" data-cm="0">today</button><button type="button" data-cm="1" aria-label="Next">next →</button></div>
   </header>
   <div class="calDow" aria-hidden="true"><span>mon</span><span>tue</span><span>wed</span><span>thu</span><span>fri</span><span>sat</span><span>sun</span></div>
   <div class="calGrid" id="calGrid"></div>
+  <div class="calWeek" id="calWeek"></div>
  </div>
  <aside class="calSide">
   <div class="calDay" id="calDay" aria-live="polite"></div>
@@ -970,7 +1006,8 @@ const gcId=()=>load('pri.gc.client',''),gcTok=()=>{const t=load('pri.gc.tok',nul
 let GC=load('pri.gc.cache',{cals:[],calsAt:0,ev:{}}),gErr='',gBusy=false,gTc=null,gisP=null;
 const ymd=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
 const parseYmd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-let calView=new Date(new Date().getFullYear(),new Date().getMonth(),1),calSel=ymd(new Date());
+let calView=new Date(new Date().getFullYear(),new Date().getMonth(),1),calSel=ymd(new Date()),calMode=load('pri.cal.mode','month')==='week'?'week':'month';
+const calFocus=()=>$(`#cal [data-fd][data-day="${calSel}"]`)?.focus({preventScroll:true});
 const gridStart=v=>{const d=new Date(v);d.setDate(1-((d.getDay()+6)%7));return d};
 const gAgo=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} days ago`};
 const loadGIS=()=>gisP||(gisP=new Promise((res,rej)=>{if(window.google?.accounts?.oauth2)return res();const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=()=>res();sc.onerror=()=>{gisP=null;rej(new Error('gis'))};document.head.appendChild(sc)}));
@@ -1005,14 +1042,16 @@ const hm=iso=>{const d=new Date(iso);return fmtT(`${p2(d.getHours())}:${p2(d.get
 function gNextToday(){const now=Date.now(),end=new Date();end.setHours(23,59,59);
   return gOn(ymd(new Date())).filter(x=>!x.ad&&new Date(x.e)>now&&new Date(x.s)<end)[0]||null}
 function renderCal(){if(!cal.classList.contains('on'))return;
+  cal.classList.toggle('wkm',calMode==='week');$$('[data-cmode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cmode===calMode));
+  if(calMode==='week')renderWeek();else{
   $('#calM').textContent=MN[calView.getMonth()];$('#calY').textContent=calView.getFullYear();
   const st=gridStart(calView),today=ymd(new Date());let h='';
   for(let i=0;i<42;i++){const d=new Date(st);d.setDate(st.getDate()+i);const k=ymd(d),dow=d.getDay();
     const ev=gOn(k),due=D.filter(x=>x.d===k&&!x.done);
     const chips=[...ev.map(x=>`<span class="ch${x.ad?' ad':''}" style="--c:${esc(x.c||'')}"><i></i>${x.ad?'':`<small>${hm(x.s)}</small>`}<span>${esc(x.t)}</span></span>`),...due.map(x=>`<span class="ch cdue"><i></i><span>${esc(x.n)}</span></span>`)];
     const cls=['cd',d.getMonth()!==calView.getMonth()?'out':'',k===today?'today':'',k===calSel?'sel':'',dow===0||dow===6?'we':''].filter(Boolean).join(' ');
-    h+=`<button type="button" class="${cls}" data-day="${k}" aria-label="${DN[dow]} ${d.getDate()} ${MN[d.getMonth()]}${chips.length?', '+chips.length+' things':''}"${k===calSel?' aria-current="date"':''}><span class="n">${d.getDate()}</span>${chips.slice(0,3).join('')}${chips.length>3?`<span class="more">+${chips.length-3} more</span>`:''}</button>`}
-  $('#calGrid').innerHTML=h;
+    h+=`<button type="button" class="${cls}" data-day="${k}" data-fd aria-label="${DN[dow]} ${d.getDate()} ${MN[d.getMonth()]}${chips.length?', '+chips.length+' things':''}"${k===calSel?' aria-current="date"':''}><span class="n">${d.getDate()}</span>${chips.slice(0,3).join('')}${chips.length>3?`<span class="more">+${chips.length-3} more</span>`:''}</button>`}
+  $('#calGrid').innerHTML=h;}
   // day list
   const sd=parseYmd(calSel),diff=dayDiff(calSel),rel=diff===0?'today':diff===1?'tomorrow':diff===-1?'yesterday':diff>0?`in ${diff} days`:`${-diff} days ago`;
   const items=[...gOn(calSel).map(x=>({k:x.ad?'':hm(x.s),sort:x.ad?'00:00':new Date(x.s).toTimeString().slice(0,5),t:x.t,m:[x.ad?'all day':`${hm(x.s)} – ${hm(x.e)}`,x.loc,x.cn].filter(Boolean).join(' · '),u:x.u,cls:''})),
@@ -1028,14 +1067,44 @@ function renderCal(){if(!cal.classList.contains('on'))return;
   else a=`<b>google calendar</b>${gBusy?'syncing…':synced?`synced ${gAgo(synced)} · ${GC.cals.length} calendar${GC.cals.length===1?'':'s'}`:'connected'}<br><button type="button" class="clnk" data-g="sync">sync now</button><button type="button" class="clnk" data-g="off">disconnect</button>`;
   if(gErr)a+=`<p class="err">${esc(gErr)}</p>`;
   const box=$('#calAcct');if(box.dataset.h!==a){box.innerHTML=a;box.dataset.h=a}}
-function openCal(){lastFocus=document.activeElement;cal.classList.add('on');document.body.style.overflow='hidden';gPrep();renderCal();gSync(false);setTimeout(()=>$(`#calGrid [data-day="${calSel}"]`)?.focus({preventScroll:true}),40)}
+function renderWeek(){
+  const s=parseYmd(calSel),mon=new Date(s);mon.setDate(s.getDate()-((s.getDay()+6)%7));
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d}),sun=days[6],today=ymd(new Date());
+  $('#calM').textContent=mon.getMonth()===sun.getMonth()?`${mon.getDate()} – ${sun.getDate()} ${MN[mon.getMonth()]}`:`${mon.getDate()} ${MN[mon.getMonth()].slice(0,3)} – ${sun.getDate()} ${MN[sun.getMonth()].slice(0,3)}`;
+  $('#calY').textContent=sun.getFullYear();
+  const hrs=v=>{const[h,m]=v.split(':').map(Number);return h+m/60};
+  let h0=8,h1=21;
+  const cols=days.map(d=>{const k=ymd(d),d0=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime(),d1=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1).getTime(),t=[];
+    gOn(k).forEach(x=>{if(x.ad)return;const a=(Math.max(+new Date(x.s),d0)-d0)/36e5,b=(Math.min(+new Date(x.e),d1)-d0)/36e5;
+      t.push({a,b:Math.max(b,a+.25),t:x.t,c:x.c,m:[`${hm(x.s)} – ${hm(x.e)}`,x.loc].filter(Boolean).join(' · ')})});
+    classesOn(d.getDay()).forEach(c=>t.push({a:hrs(c.s),b:hrs(c.e),t:c.n,m:[`${fmtT(c.s)} – ${fmtT(c.e)}`,c.r].filter(Boolean).join(' · '),cls:'wc'}));
+    t.forEach(x=>{h0=Math.min(h0,Math.floor(x.a));h1=Math.max(h1,Math.ceil(x.b))});
+    // side-by-side lanes for overlapping things
+    t.sort((x,y)=>x.a-y.a||y.b-x.b);let grp=[],end=-1;
+    const flush=()=>{const lanes=[];grp.forEach(x=>{let l=lanes.findIndex(e=>e<=x.a+1e-6);if(l<0){l=lanes.length;lanes.push(0)}lanes[l]=x.b;x.l=l});grp.forEach(x=>x.n=lanes.length);grp=[]};
+    t.forEach(x=>{if(grp.length&&x.a>=end)flush();grp.push(x);end=Math.max(end,x.b)});if(grp.length)flush();
+    const ad=[...gOn(k).filter(x=>x.ad).map(x=>`<span class="ch ad"${x.c?` style="--c:${esc(x.c)}"`:''}><i></i><span>${esc(x.t)}</span></span>`),...D.filter(x=>x.d===k&&!x.done).map(x=>`<span class="ch cdue"><i></i><span>${esc(x.n)}</span></span>`)];
+    return {d,k,t,ad}});
+  h1=Math.min(24,h1);
+  const nowD=new Date(),nowH=nowD.getHours()+nowD.getMinutes()/60;
+  let hl='';for(let h=h0;h<h1;h++)hl+=`<span style="top:calc(var(--H) * ${h-h0})">${fmtT(p2(h)+':00')}</span>`;
+  const head=cols.map(({d,k})=>{const dow=d.getDay();return `<button type="button" class="wd${k===today?' today':''}${k===calSel?' sel':''}${dow===0||dow===6?' we':''}" data-day="${k}" data-fd aria-label="${DN[dow]} ${d.getDate()} ${MN[d.getMonth()]}"${k===calSel?' aria-current="date"':''}><small>${DN[dow].slice(0,3)}</small><span class="n">${d.getDate()}</span></button>`}).join('');
+  const body=cols.map(({k,t})=>`<div class="wcol${k===calSel?' sel':''}" data-day="${k}">${t.map(x=>{const ht=x.b-x.a;return `<button type="button" class="wev${x.cls?' '+x.cls:''}${ht<.75?' short':''}" data-day="${k}" style="top:calc(var(--H) * ${(x.a-h0).toFixed(3)} + 1px);height:calc(var(--H) * ${ht.toFixed(3)} - 2px);left:calc(${(x.l/x.n*100).toFixed(2)}% + 2px);width:calc(${(100/x.n).toFixed(2)}% - 4px)${x.c?`;--c:${esc(x.c)}`:''}" title="${esc(x.t+' · '+x.m)}"><b>${esc(x.t)}</b>${ht>=.5?`<small>${esc(x.m)}</small>`:''}</button>`}).join('')}${k===today&&nowH>=h0&&nowH<h1?`<i class="now" style="top:calc(var(--H) * ${(nowH-h0).toFixed(3)})"></i>`:''}</div>`).join('');
+  const old=$('#wkBody'),keep=old?old.scrollTop:null;
+  $('#calWeek').innerHTML=`<div class="wk" style="--H:46px;--rows:${h1-h0}"><div class="wh"><span></span>${head}</div><div class="wa"><span class="wl">all day</span>${cols.map(c=>`<div class="wac">${c.ad.join('')}</div>`).join('')}</div><div class="wb" id="wkBody"><div class="wg"><div class="wt">${hl}</div>${body}</div></div></div>`;
+  const nb=$('#wkBody');if(keep!==null&&calWeekKey===ymd(mon))nb.scrollTop=keep;else if(today>=ymd(mon)&&today<=ymd(sun))nb.scrollTop=Math.max(0,(nowH-h0-2)*46);
+  calWeekKey=ymd(mon)}
+let calWeekKey='';
+function calSetMode(m){calMode=m;store('pri.cal.mode',m);renderCal();calFocus()}
+function openCal(){lastFocus=document.activeElement;cal.classList.add('on');document.body.style.overflow='hidden';gPrep();renderCal();gSync(false);setTimeout(()=>calFocus(),40)}
 function closeCal(){cal.classList.remove('on');document.body.style.overflow='';lastFocus?.focus?.({preventScroll:true})}
-function calMove(n){if(n===0){calView=new Date(new Date().getFullYear(),new Date().getMonth(),1);calSel=ymd(new Date())}else{calView=new Date(calView.getFullYear(),calView.getMonth()+n,1);const s=parseYmd(calSel);if(s.getMonth()!==calView.getMonth()||s.getFullYear()!==calView.getFullYear())calSel=ymd(calView)}renderCal();gSync(false)}
+function calMove(n){if(n===0){calView=new Date(new Date().getFullYear(),new Date().getMonth(),1);calSel=ymd(new Date())}else if(calMode==='week'){const p=parseYmd(calSel);p.setDate(p.getDate()+7*n);calSel=ymd(p);calView=new Date(p.getFullYear(),p.getMonth(),1)}else{calView=new Date(calView.getFullYear(),calView.getMonth()+n,1);const s=parseYmd(calSel);if(s.getMonth()!==calView.getMonth()||s.getFullYear()!==calView.getFullYear())calSel=ymd(calView)}renderCal();gSync(false)}
 $('#openCal').addEventListener('click',openCal);
 $('#calX').addEventListener('click',closeCal);
 cal.addEventListener('click',e=>{
+  const md=e.target.closest('[data-cmode]');if(md){calSetMode(md.dataset.cmode);return}
   const m=e.target.closest('[data-cm]');if(m){calMove(+m.dataset.cm);return}
-  const d=e.target.closest('[data-day]');if(d){calSel=d.dataset.day;const p=parseYmd(calSel);if(p.getMonth()!==calView.getMonth()){calView=new Date(p.getFullYear(),p.getMonth(),1);gSync(false)}renderCal();$(`#calGrid [data-day="${calSel}"]`)?.focus({preventScroll:true});return}
+  const d=e.target.closest('[data-day]');if(d){calSel=d.dataset.day;const p=parseYmd(calSel);if(p.getMonth()!==calView.getMonth()){calView=new Date(p.getFullYear(),p.getMonth(),1);gSync(false)}renderCal();calFocus();return}
   const g=e.target.closest('[data-g]');if(!g)return;const k=g.dataset.g;
   if(k==='connect')gConnect();else if(k==='sync')gSync(true);
   else if(k==='id'){store('pri.gc.client','');gTc=null;renderCal()}
@@ -1043,9 +1112,10 @@ cal.addEventListener('click',e=>{
 cal.addEventListener('submit',e=>{if(e.target.id!=='gcF')return;e.preventDefault();const v=e.target.cid.value.trim();
   if(/^[\w-]+\.apps\.googleusercontent\.com$/.test(v)){store('pri.gc.client',v);gErr='';gTc=null;gPrep();renderCal()}else{gErr='that doesn\'t look like a client ID. it ends in .apps.googleusercontent.com';renderCal()}});
 cal.addEventListener('keydown',e=>{if(e.target.closest?.('input'))return;
+  if((e.key==='w'||e.key==='m')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();calSetMode(e.key==='w'?'week':'month');return}
   if(e.key==='ArrowLeft'&&e.shiftKey){e.preventDefault();calMove(-1);return}
   if(e.key==='ArrowRight'&&e.shiftKey){e.preventDefault();calMove(1);return}
-  const steps={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(steps&&e.target.closest?.('[data-day]')){e.preventDefault();const p=parseYmd(calSel);p.setDate(p.getDate()+steps);calSel=ymd(p);if(p.getMonth()!==calView.getMonth()){calView=new Date(p.getFullYear(),p.getMonth(),1);gSync(false)}renderCal();$(`#calGrid [data-day="${calSel}"]`)?.focus({preventScroll:true})}});
+  const steps={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(steps&&e.target.closest?.('[data-day]')){e.preventDefault();const p=parseYmd(calSel);p.setDate(p.getDate()+steps);calSel=ymd(p);if(p.getMonth()!==calView.getMonth()){calView=new Date(p.getFullYear(),p.getMonth(),1);gSync(false)}renderCal();calFocus()}});
 setInterval(()=>{if(cal.classList.contains('on')&&!document.hidden)gSync(false)},5*6e4);
 
 /* ---------- notebook ---------- */
