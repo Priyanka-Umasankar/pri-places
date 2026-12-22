@@ -38,7 +38,7 @@ button{font:inherit;color:inherit}
 /* ---- stamp rail ---- */
 .rail{position:fixed;left:0;top:0;bottom:0;width:78px;overflow:hidden;z-index:20;padding-left:2px}
 .rail .track{display:flex;flex-direction:column;gap:12px;animation:roll var(--dur,60s) linear infinite}
-.rail:hover .track,.rail:focus-within .track{animation-play-state:paused}
+.rail:hover .track,.rail:has(:focus-visible) .track{animation-play-state:paused}
 @keyframes roll{to{transform:translateY(calc(-50% - 6px))}}
 .st{position:relative;display:block;width:70px;height:70px;transition:transform .2s;background:none;border:0;padding:0;cursor:pointer}
 .st svg{width:100%;height:100%;display:block}
@@ -47,6 +47,67 @@ button{font:inherit;color:inherit}
 .st:hover .tip,.st:focus-visible .tip{opacity:1}
 
 main{margin-left:78px}
+/* calendar page */
+.cal{position:fixed;inset:0;z-index:60;background:var(--bg);display:none;grid-template-columns:minmax(0,1fr) 340px}
+.cal.on{display:grid;animation:nbIn .35s ease}
+.calMain{display:grid;grid-template-rows:auto auto 1fr;padding:26px 30px 24px 34px;min-height:0}
+.calHead{display:flex;align-items:baseline;justify-content:space-between;gap:20px}
+.calHead h2{font:400 66px/1 var(--serif);letter-spacing:-.035em;margin:0}
+.calHead h2 b{font:400 38px/1 var(--pix);color:var(--red);margin-left:14px;letter-spacing:.04em}
+.calNav{display:flex;gap:4px}
+.calNav button{background:none;border:0;color:var(--dim);font:22px/1 var(--hand);padding:6px 10px;cursor:pointer}
+.calNav button:hover,.calNav button:focus-visible{color:var(--fg);outline:none}
+.calNav button[data-cm="0"]{border:1.5px dashed var(--dim);color:var(--fg)}
+.calDow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:20px 0 8px;font:12px var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.calDow span{padding-left:10px}
+.calGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);min-height:0;border-top:1.5px dashed color-mix(in srgb,var(--fg) 18%,transparent);border-left:1.5px dashed color-mix(in srgb,var(--fg) 18%,transparent)}
+.cd{all:unset;box-sizing:border-box;border-right:1.5px dashed color-mix(in srgb,var(--fg) 18%,transparent);border-bottom:1.5px dashed color-mix(in srgb,var(--fg) 18%,transparent);padding:7px 9px;display:flex;flex-direction:column;gap:3px;min-width:0;min-height:0;overflow:hidden;cursor:pointer;transition:background .15s}
+.cd:hover{background:color-mix(in srgb,var(--fg) 4%,transparent)}
+.cd:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.cd.sel{background:color-mix(in srgb,var(--fg) 8%,transparent)}
+.cd .n{font:24px/1 var(--pix);color:var(--fg);align-self:flex-start;min-width:30px;height:28px;display:grid;place-items:center;margin:-2px 0 2px -4px}
+.cd.we .n{color:var(--dim)}
+.cd.out{opacity:.32}
+.cd.today .n{background:var(--red);color:var(--on);border-radius:50%;width:30px;height:30px;filter:url(#carve)}
+.ch{display:flex;align-items:center;gap:6px;min-width:0;font:15px/1.15 var(--hand);color:var(--fg);white-space:nowrap}
+.ch span{overflow:hidden;text-overflow:ellipsis}
+.ch small{font:10.5px var(--mono);color:var(--dim);flex:none}
+.ch i{width:7px;height:7px;border-radius:50%;flex:none;background:var(--c,var(--red))}
+.ch.ad{background:color-mix(in srgb,var(--c,var(--red)) 24%,transparent);border-radius:3px;padding:1px 5px}
+.ch.ad i{display:none}
+.ch.cdue{color:var(--red)}
+.ch.cdue i{background:none;border:1.5px solid var(--red);border-radius:2px;width:6px;height:6px}
+.cd .more{font:11px var(--mono);color:var(--dim)}
+.calSide{border-left:1.5px dashed color-mix(in srgb,var(--fg) 22%,transparent);padding:30px 26px 20px;display:flex;flex-direction:column;gap:22px;overflow:auto}
+.calDay h3{font:400 46px/1 var(--serif);letter-spacing:-.03em;margin:0}
+.calDay h3 small{display:block;font:19px/1.2 var(--hand);color:var(--dim);letter-spacing:0;margin-top:6px}
+.ag{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
+.ag li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:start}
+.ag time{font:21px/1 var(--pix);color:var(--red);letter-spacing:.02em;padding-top:2px}
+.ag b{display:block;font:400 21px/1.1 var(--hand);overflow-wrap:anywhere}
+.ag span{display:block;font:11.5px/1.4 var(--mono);color:var(--dim);margin-top:3px;overflow-wrap:anywhere}
+.ag a{font:16px var(--hand);color:var(--dim)}
+.ag a:hover{color:var(--fg)}
+.ag li.cls b::after{content:" · class";font:13px var(--mono);color:var(--dim)}
+.ag li.cdue time{font-size:18px}
+.ag .none{display:block;grid-column:1/-1;font:20px var(--hand);color:var(--dim)}
+.calAcct{margin-top:auto;font:17px/1.35 var(--hand);color:var(--dim);border-top:1.5px dashed color-mix(in srgb,var(--fg) 18%,transparent);padding-top:16px}
+.calAcct b{display:block;font:400 24px/1.1 var(--hand);color:var(--fg);margin-bottom:4px}
+.calAcct ol{padding-left:18px;margin:8px 0}
+.calAcct li{margin-bottom:5px}
+.calAcct a{color:var(--red)}
+.calAcct code{font:11.5px var(--mono);color:var(--fg);word-break:break-all}
+.calAcct input{width:100%;background:transparent;border:0;border-bottom:1.5px dashed var(--dim);color:var(--fg);font:13px var(--mono);padding:6px 2px;outline:none;margin-top:6px}
+.calAcct input:focus{border-color:var(--red)}
+.cbtn{margin-top:10px;background:var(--red);color:var(--on);border:0;font:20px/1 var(--hand);padding:7px 14px 6px;cursor:pointer}
+.cbtn.ghost{background:none;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--dim)}
+.clnk{background:none;border:0;padding:0;margin-right:12px;color:var(--dim);font:17px var(--hand);text-decoration:underline;cursor:pointer}
+.clnk:hover{color:var(--fg)}
+.calAcct .err{color:var(--red)}
+.calX{align-self:flex-start;background:none;border:0;color:var(--dim);font:19px var(--hand);cursor:pointer;padding:0}
+.calX:hover{color:var(--fg)}
+@media (max-width:1000px){.cal{grid-template-columns:1fr}.calSide{border-left:0;border-top:1.5px dashed color-mix(in srgb,var(--fg) 22%,transparent)}.cal.on{overflow:auto}.calGrid{min-height:70vh}}
+
 /* jump bar */
 .jump{position:fixed;left:100px;top:50%;translate:0 -50%;z-index:19;display:grid;gap:1px;padding-left:18px}
 .jump::before{content:"";position:absolute;left:3px;top:12px;bottom:12px;border-left:1.5px dashed color-mix(in srgb,var(--fg) 20%,transparent)}
@@ -402,6 +463,7 @@ h1{font:400 clamp(48px,6.4vw,92px)/.95 var(--serif);letter-spacing:-.035em;margi
    <a href="#top" class="smile on" aria-label="Back to top">ᵔᴗᵔ<svg class="sq" viewBox="0 0 80 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 4q5-4 10 0t10 0 10 0 10 0 10 0 10 0 10 0" fill="none" stroke="#f5e3d3" stroke-width="1.6"/></svg></a>
    <a href="#s0">links<svg class="sq" viewBox="0 0 80 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 4q5-4 10 0t10 0 10 0 10 0 10 0 10 0 10 0" fill="none" stroke="#f5e3d3" stroke-width="1.6"/></svg></a>
    <button type="button" id="openNb">ideas<svg class="sq" viewBox="0 0 80 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 4q5-4 10 0t10 0 10 0 10 0 10 0 10 0 10 0" fill="none" stroke="#f5e3d3" stroke-width="1.6"/></svg></button>
+   <button type="button" id="openCal">calendar<svg class="sq" viewBox="0 0 80 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 4q5-4 10 0t10 0 10 0 10 0 10 0 10 0 10 0" fill="none" stroke="#f5e3d3" stroke-width="1.6"/></svg></button>
    <button type="button" id="openFind">search<svg class="sq" viewBox="0 0 80 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 4q5-4 10 0t10 0 10 0 10 0 10 0 10 0 10 0" fill="none" stroke="#f5e3d3" stroke-width="1.6"/></svg></button>
    <button type="button" id="palBtn" aria-expanded="false" aria-controls="pal">colours<svg class="sq" viewBox="0 0 80 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 4q5-4 10 0t10 0 10 0 10 0 10 0 10 0 10 0" fill="none" stroke="#f5e3d3" stroke-width="1.6"/></svg></button>
    <button type="button" id="editBtn" aria-pressed="false">edit<svg class="sq" viewBox="0 0 80 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 4q5-4 10 0t10 0 10 0 10 0 10 0 10 0 10 0" fill="none" stroke="#f5e3d3" stroke-width="1.6"/></svg></button>
@@ -416,7 +478,7 @@ h1{font:400 clamp(48px,6.4vw,92px)/.95 var(--serif);letter-spacing:-.035em;margi
      <p class="sub2" id="todayLine"></p>
     </div>
    </div>
-   <p class="hint">press <kbd>/</kbd> to find anything · <kbd>n</kbd> for a new idea page · <kbd>1</kbd>–<kbd>8</kbd> to jump</p>
+   <p class="hint">press <kbd>/</kbd> to find anything · <kbd>n</kbd> for a new idea page · <kbd>c</kbd> calendar · <kbd>1</kbd>–<kbd>8</kbd> to jump</p>
   </div>
  </section>
  <div id="secs"></div>
@@ -430,6 +492,22 @@ h1{font:400 clamp(48px,6.4vw,92px)/.95 var(--serif);letter-spacing:-.035em;margi
   </div>
  </section>
 </main>
+
+<div class="cal" id="cal" role="dialog" aria-modal="true" aria-label="Calendar">
+ <div class="calMain">
+  <header class="calHead">
+   <h2><span id="calM"></span><b id="calY"></b></h2>
+   <div class="calNav"><button type="button" data-cm="-1" aria-label="Previous month">← prev</button><button type="button" data-cm="0">today</button><button type="button" data-cm="1" aria-label="Next month">next →</button></div>
+  </header>
+  <div class="calDow" aria-hidden="true"><span>mon</span><span>tue</span><span>wed</span><span>thu</span><span>fri</span><span>sat</span><span>sun</span></div>
+  <div class="calGrid" id="calGrid"></div>
+ </div>
+ <aside class="calSide">
+  <div class="calDay" id="calDay" aria-live="polite"></div>
+  <div class="calAcct" id="calAcct"></div>
+  <button type="button" class="calX" id="calX">← back to my places (esc)</button>
+ </aside>
+</div>
 
 <div class="nb" id="nb" role="dialog" aria-modal="true" aria-label="Ideas notebook">
  <aside>
@@ -589,7 +667,7 @@ function stampSVG(l,i){
 }
 $('#nbStamp').outerHTML=stampSVG({n:'ideas',u:'#ideas'},0).replace('<svg','<svg id="nbStamp"');
 function renderRail(){
-  const all=[...S.flatMap(s=>s.links),{n:'timetable',u:'#board',jump:'board'},{n:'deadlines',u:'#due',jump:'due'},{n:'ideas notebook',u:'#ideas',nb:1}];
+  const all=[...S.flatMap(s=>s.links),{n:'timetable',u:'#board',jump:'board'},{n:'deadlines',u:'#due',jump:'due'},{n:'calendar',u:'#calendar',jump:'cal'},{n:'ideas notebook',u:'#ideas',nb:1}];
   const item=(l,i,hidden)=>l.jump?`<a class="st" href="#" data-jump="${l.jump}"${hidden?' tabindex="-1" aria-hidden="true"':''} aria-label="Go to ${l.n}">${stampSVG(l,i)}<span class="tip">${esc(l.n)}</span></a>`:l.nb?`<a class="st" href="#ideas" data-nb="1"${hidden?' tabindex="-1" aria-hidden="true"':''} aria-label="Open ideas notebook">${stampSVG(l,i)}<span class="tip">${esc(l.n)}</span></a>`
     :`<a class="st" href="${esc(l.u)}" target="_blank" rel="noopener"${hidden?' tabindex="-1" aria-hidden="true"':''} aria-label="${esc(l.n)}">${stampSVG(l,i)}<span class="tip">${esc(l.n)}</span></a>`;
   const reps=Math.max(1,Math.ceil((innerHeight+100)/(all.length*82)));
@@ -598,8 +676,9 @@ function renderRail(){
   const tr=$('#track');tr.innerHTML=one+two;tr.style.setProperty('--dur',Math.max(24,all.length*reps*4.5)+'s');
 }
 const tipPos=e=>{const a=e.target.closest('.st');if(!a)return;const r=a.getBoundingClientRect();a.querySelector('.tip').style.top=(r.top+r.height/2)+'px'};
+$('#track').addEventListener('mouseup',e=>{const a=e.target.closest('a');if(a)setTimeout(()=>a.blur(),0)});
 $('#track').addEventListener('mouseover',tipPos);$('#track').addEventListener('focusin',tipPos);
-$('#track').addEventListener('click',e=>{const a=e.target.closest('[data-nb]');if(a){e.preventDefault();openNB();return}const j=e.target.closest('[data-jump]');if(j){e.preventDefault();$(`.sec[data-kind="${j.dataset.jump}"]`)?.scrollIntoView({behavior:'smooth',block:'center'})}});
+$('#track').addEventListener('click',e=>{const a=e.target.closest('[data-nb]');if(a){e.preventDefault();openNB();return}const j=e.target.closest('[data-jump]');if(j){e.preventDefault();if(j.dataset.jump==='cal'){openCal();return}$(`.sec[data-kind="${j.dataset.jump}"]`)?.scrollIntoView({behavior:'smooth',block:'center'})}});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(renderRail,200)});
 
 /* ---------- section objects ---------- */
@@ -766,7 +845,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)spPoll()})
 
 /* ---------- backup ---------- */
 const bk=$('#bk'),bkTxt=$('#bkTxt'),bkMsg=$('#bkMsg');
-const bkKeys=()=>Object.keys(localStorage).filter(k=>k.startsWith('pri.')&&k!=='pri.sp.tok');
+const bkKeys=()=>Object.keys(localStorage).filter(k=>k.startsWith('pri.')&&!['pri.sp.tok','pri.gc.tok','pri.gc.cache','pri.gc.ever'].includes(k));
 function openBk(){const o={};bkKeys().forEach(k=>o[k]=localStorage.getItem(k));bkTxt.value=JSON.stringify({pri:1,at:new Date().toISOString(),data:o});bkMsg.textContent='';bk.classList.add('on');bkTxt.select()}
 const closeBk=()=>bk.classList.remove('on');
 if(inSandbox)$('#bkDl').hidden=true;
@@ -776,7 +855,7 @@ $('#bkDl').addEventListener('click',()=>{try{const a=document.createElement('a')
 $('#bkLoad').addEventListener('click',()=>{let o;try{o=JSON.parse(bkTxt.value)}catch(e){bkMsg.textContent='that isn\'t a backup. paste the whole block.';return}
   if(!o||o.pri!==1||typeof o.data!=='object'){bkMsg.textContent='that isn\'t a backup from this page.';return}
   if(bk.dataset.sure!=='1'){bk.dataset.sure='1';bkMsg.textContent='this replaces what\'s on this page now. click load again to go ahead.';setTimeout(()=>bk.dataset.sure='',5000);return}
-  bkKeys().forEach(k=>localStorage.removeItem(k));Object.entries(o.data).forEach(([k,v])=>{if(k.startsWith('pri.')&&k!=='pri.sp.tok'&&typeof v==='string')localStorage.setItem(k,v)});
+  bkKeys().forEach(k=>localStorage.removeItem(k));Object.entries(o.data).forEach(([k,v])=>{if(k.startsWith('pri.')&&!['pri.sp.tok','pri.gc.tok','pri.gc.cache','pri.gc.ever'].includes(k)&&typeof v==='string')localStorage.setItem(k,v)});
   bkMsg.textContent='loaded ✓ reloading…';setTimeout(()=>location.reload(),600)});
 
 /* ---------- timetable + deadlines ---------- */
@@ -817,10 +896,11 @@ function renderLive(){
   const od=openDue(),nd=od[0];
   const dn=$('#dNext');if(dn)dn.innerHTML=nd?`<b>${esc(nd.n)}</b><span>${dueTxt(dayDiff(nd.d))} · ${stampDate(nd.d).toLowerCase()}</span>`:`<b>nothing due</b><span>enjoy it while it lasts</span>`;
   let sub='';if(nc&&nc.o<=1)sub+=nc.when==='happening now'?`<div>now: <b>${esc(nc.c.n)}</b></div>`:`<div>next: <b>${esc(nc.c.n)}</b> ${nc.when}</div>`;
+  const ge=gNextToday();if(ge){const st=new Date(ge.s),mn=Math.round((st-Date.now())/6e4);sub+=st<=Date.now()?`<div>now: <b>${esc(ge.t)}</b></div>`:`<div>next: <b>${esc(ge.t)}</b> ${mn<60?`in ${mn} min`:'at '+hm(ge.s)}</div>`}
   if(nd&&dayDiff(nd.d)<=7)sub+=`<div>due: <b>${esc(nd.n)}</b> ${dueTxt(dayDiff(nd.d))}</div>`;
   $('#clkSub').innerHTML=sub;
   const today=classesOn(new Date().getDay()).length,week=od.filter(x=>dayDiff(x.d)<=7).length,late=od.filter(x=>dayDiff(x.d)<0).length;
-  const bits=[];if(today)bits.push(`<b>${today}</b> class${today===1?'':'es'} today`);if(week)bits.push(`<b>${week}</b> thing${week===1?'':'s'} due this week`);if(late)bits.push(`<b>${late}</b> overdue`);
+  const bits=[],gToday=gOn(ymd(new Date())).length;if(gToday)bits.push(`<b>${gToday}</b> event${gToday===1?'':'s'} today`);if(today)bits.push(`<b>${today}</b> class${today===1?'':'es'} today`);if(week)bits.push(`<b>${week}</b> thing${week===1?'':'s'} due this week`);if(late)bits.push(`<b>${late}</b> overdue`);
   $('#todayLine').innerHTML=bits.join(' · ');
   renderTape();
 }
@@ -883,6 +963,90 @@ ttF.addEventListener('submit',e=>{e.preventDefault();
   if(!s||!en||mins(en)<=mins(s)){$('#ttMsg').textContent='the class has to end after it starts';return}
   C.push({id:'c'+Date.now().toString(36),n,r:ttF.r.value.trim(),days,s,e:en});saveC();renderTT();renderLive();
   $('#ttMsg').textContent=`added ${n} ✓`;ttF.n.value='';ttF.r.value='';ttF.n.focus()});
+
+/* ---------- calendar (google, read-only) ---------- */
+const cal=$('#cal'),GSCOPE='https://www.googleapis.com/auth/calendar.readonly';
+const gcId=()=>load('pri.gc.client',''),gcTok=()=>{const t=load('pri.gc.tok',null);return t&&Date.now()<t.x?t.a:null};
+let GC=load('pri.gc.cache',{cals:[],calsAt:0,ev:{}}),gErr='',gBusy=false,gTc=null,gisP=null;
+const ymd=d=>`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+const parseYmd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+let calView=new Date(new Date().getFullYear(),new Date().getMonth(),1),calSel=ymd(new Date());
+const gridStart=v=>{const d=new Date(v);d.setDate(1-((d.getDay()+6)%7));return d};
+const gAgo=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?`${m} min ago`:m<1440?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} days ago`};
+const loadGIS=()=>gisP||(gisP=new Promise((res,rej)=>{if(window.google?.accounts?.oauth2)return res();const sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';sc.async=true;sc.onload=()=>res();sc.onerror=()=>{gisP=null;rej(new Error('gis'))};document.head.appendChild(sc)}));
+function gPrep(){if(inSandbox||!gcId())return;loadGIS().then(()=>{if(gTc&&gTc._id===gcId())return;
+  gTc=google.accounts.oauth2.initTokenClient({client_id:gcId(),scope:GSCOPE,
+    callback:res=>{if(res.error){gErr='google said: '+res.error;renderCal();return}store('pri.gc.tok',{a:res.access_token,x:Date.now()+(res.expires_in-60)*1000});store('pri.gc.ever',true);gErr='';gSync(true)},
+    error_callback:e=>{gErr=e.type==='popup_closed'?'the google window closed before it finished.':e.type==='popup_failed_to_open'?'your browser blocked the google window. allow popups for this page and try again.':'couldn\'t open google sign-in ('+e.type+').';renderCal()}});
+  gTc._id=gcId();renderCal()}).catch(()=>{gErr='couldn\'t load google sign-in. check your internet?';renderCal()})}
+function gConnect(){if(!gTc){gErr='google sign-in is still loading, try again in a second.';gPrep();renderCal();return}gTc.requestAccessToken({prompt:load('pri.gc.ever',false)?'':'consent'})}
+async function gApi(path){const a=gcTok();if(!a)throw new Error('notoken');
+  const res=await fetch('https://www.googleapis.com/calendar/v3'+path,{headers:{Authorization:'Bearer '+a}});
+  if(res.status===401){store('pri.gc.tok',null);throw new Error('expired')}
+  if(!res.ok){let msg=res.status;try{msg=(await res.json()).error.message}catch(e){}throw new Error(String(msg))}
+  return res.json()}
+async function gSync(force){if(!gcTok()||gBusy)return;const key=ymd(calView).slice(0,7),have=GC.ev[key];
+  if(!force&&have&&Date.now()-have.at<5*6e4)return;gBusy=true;renderCal();
+  try{
+    if(force||!GC.cals.length||Date.now()-GC.calsAt>864e5){const cl=await gApi('/users/me/calendarList?minAccessRole=reader&fields=items(id,summary,summaryOverride,backgroundColor,selected,primary)');
+      GC.cals=(cl.items||[]).filter(c=>c.selected!==false||c.primary).map(c=>({id:c.id,n:c.summaryOverride||c.summary,c:c.backgroundColor||'',p:!!c.primary}));GC.calsAt=Date.now()}
+    const st=gridStart(calView),en=new Date(st);en.setDate(en.getDate()+42);
+    const q=`?singleEvents=true&orderBy=startTime&maxResults=250&timeMin=${encodeURIComponent(st.toISOString())}&timeMax=${encodeURIComponent(en.toISOString())}&fields=items(id,summary,start,end,location,htmlLink,status)`;
+    const lists=await Promise.all(GC.cals.map(c=>gApi(`/calendars/${encodeURIComponent(c.id)}/events${q}`).then(j=>(j.items||[]).filter(e=>e.status!=='cancelled').map(e=>({id:c.id+'|'+e.id,t:e.summary||'(no title)',ad:!!e.start.date,s:e.start.date||e.start.dateTime,e:e.end.date||e.end.dateTime,loc:e.location||'',u:e.htmlLink||'',c:c.c,cn:c.n}))).catch(()=>[])));
+    GC.ev[key]={at:Date.now(),items:lists.flat()};
+    const keys=Object.keys(GC.ev).sort();while(keys.length>8)delete GC.ev[keys.shift()];
+    store('pri.gc.cache',GC);gErr=''}
+  catch(e){gErr=e.message==='expired'||e.message==='notoken'?'':'google calendar said: '+e.message}
+  gBusy=false;renderCal();renderLive()}
+function gEvents(){const seen=new Map();Object.values(GC.ev).forEach(m=>m.items.forEach(x=>seen.set(x.id+x.s,x)));return [...seen.values()]}
+function gOn(day){const d0=parseYmd(day),d1=new Date(d0);d1.setDate(d1.getDate()+1);
+  return gEvents().filter(x=>x.ad?(x.s<=day&&day<x.e):(new Date(x.s)<d1&&new Date(x.e)>d0)).sort((a,b)=>(b.ad-a.ad)||String(a.s).localeCompare(String(b.s)))}
+const hm=iso=>{const d=new Date(iso);return fmtT(`${p2(d.getHours())}:${p2(d.getMinutes())}`)};
+function gNextToday(){const now=Date.now(),end=new Date();end.setHours(23,59,59);
+  return gOn(ymd(new Date())).filter(x=>!x.ad&&new Date(x.e)>now&&new Date(x.s)<end)[0]||null}
+function renderCal(){if(!cal.classList.contains('on'))return;
+  $('#calM').textContent=MN[calView.getMonth()];$('#calY').textContent=calView.getFullYear();
+  const st=gridStart(calView),today=ymd(new Date());let h='';
+  for(let i=0;i<42;i++){const d=new Date(st);d.setDate(st.getDate()+i);const k=ymd(d),dow=d.getDay();
+    const ev=gOn(k),due=D.filter(x=>x.d===k&&!x.done);
+    const chips=[...ev.map(x=>`<span class="ch${x.ad?' ad':''}" style="--c:${esc(x.c||'')}"><i></i>${x.ad?'':`<small>${hm(x.s)}</small>`}<span>${esc(x.t)}</span></span>`),...due.map(x=>`<span class="ch cdue"><i></i><span>${esc(x.n)}</span></span>`)];
+    const cls=['cd',d.getMonth()!==calView.getMonth()?'out':'',k===today?'today':'',k===calSel?'sel':'',dow===0||dow===6?'we':''].filter(Boolean).join(' ');
+    h+=`<button type="button" class="${cls}" data-day="${k}" aria-label="${DN[dow]} ${d.getDate()} ${MN[d.getMonth()]}${chips.length?', '+chips.length+' things':''}"${k===calSel?' aria-current="date"':''}><span class="n">${d.getDate()}</span>${chips.slice(0,3).join('')}${chips.length>3?`<span class="more">+${chips.length-3} more</span>`:''}</button>`}
+  $('#calGrid').innerHTML=h;
+  // day list
+  const sd=parseYmd(calSel),diff=dayDiff(calSel),rel=diff===0?'today':diff===1?'tomorrow':diff===-1?'yesterday':diff>0?`in ${diff} days`:`${-diff} days ago`;
+  const items=[...gOn(calSel).map(x=>({k:x.ad?'':hm(x.s),sort:x.ad?'00:00':new Date(x.s).toTimeString().slice(0,5),t:x.t,m:[x.ad?'all day':`${hm(x.s)} – ${hm(x.e)}`,x.loc,x.cn].filter(Boolean).join(' · '),u:x.u,cls:''})),
+    ...classesOn(sd.getDay()).map(c=>({k:fmtT(c.s),sort:c.s,t:c.n,m:[`${fmtT(c.s)} – ${fmtT(c.e)}`,c.r].filter(Boolean).join(' · '),cls:'cls'})),
+    ...D.filter(x=>x.d===calSel).map(x=>({k:'due',sort:'99',t:x.n,m:x.done?'handed in':dueTxt(dayDiff(x.d)),cls:'cdue'}))].sort((a,b)=>a.sort.localeCompare(b.sort));
+  $('#calDay').innerHTML=`<h3>${DN[sd.getDay()]} ${sd.getDate()}<small>${MN[sd.getMonth()]} · ${rel}</small></h3><ul class="ag">${items.map(x=>`<li class="${x.cls}"><time>${esc(x.k||'all day')}</time><div><b>${esc(x.t)}</b><span>${esc(x.m)}</span>${x.u?`<a href="${esc(x.u)}" target="_blank" rel="noopener">open in google calendar ↗</a>`:''}</div></li>`).join('')||'<li><span class="none">nothing on. enjoy it.</span></li>'}</ul>`;
+  // account box
+  let a='';const synced=GC.ev[ymd(calView).slice(0,7)]?.at;
+  if(inSandbox)a=`<b>on your own copy</b>google calendar connects on the github version of this page.`;
+  else if(!gcId())a=`<b>connect google calendar</b>one-time setup, about 5 minutes:<ol><li>open <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">console.cloud.google.com</a> and make a new project (any name)</li><li>search “Google Calendar API” and click <i>enable</i></li><li>go to <i>OAuth consent screen</i>: choose <i>external</i>, give it a name and your email, and add your gmail as a <i>test user</i></li><li><i>credentials → create credentials → OAuth client ID → web application</i>. under <i>authorised JavaScript origins</i> add:<br><code>${esc(location.origin)}</code></li><li>copy the client ID and paste it here</li></ol><form id="gcF"><input name="cid" placeholder="…apps.googleusercontent.com" aria-label="Google client ID" autocomplete="off" spellcheck="false"><button class="cbtn">save</button></form>`;
+  else if(!load('pri.gc.ever',false))a=`<b>ready to connect</b>sign in with the google account whose calendar you want here. it only gets to <i>read</i> your calendar.<br><button type="button" class="cbtn" data-g="connect">connect google calendar</button><br><button type="button" class="clnk" data-g="id">change client ID</button>`;
+  else if(!gcTok())a=`<b>google calendar</b>${synced?`showing what was synced ${gAgo(synced)}.`:'not synced yet.'} google asks you to sign in again every hour or so.<br><button type="button" class="cbtn" data-g="connect">refresh from google</button><br><button type="button" class="clnk" data-g="off">disconnect</button>`;
+  else a=`<b>google calendar</b>${gBusy?'syncing…':synced?`synced ${gAgo(synced)} · ${GC.cals.length} calendar${GC.cals.length===1?'':'s'}`:'connected'}<br><button type="button" class="clnk" data-g="sync">sync now</button><button type="button" class="clnk" data-g="off">disconnect</button>`;
+  if(gErr)a+=`<p class="err">${esc(gErr)}</p>`;
+  const box=$('#calAcct');if(box.dataset.h!==a){box.innerHTML=a;box.dataset.h=a}}
+function openCal(){lastFocus=document.activeElement;cal.classList.add('on');document.body.style.overflow='hidden';gPrep();renderCal();gSync(false);setTimeout(()=>$(`#calGrid [data-day="${calSel}"]`)?.focus({preventScroll:true}),40)}
+function closeCal(){cal.classList.remove('on');document.body.style.overflow='';lastFocus?.focus?.({preventScroll:true})}
+function calMove(n){if(n===0){calView=new Date(new Date().getFullYear(),new Date().getMonth(),1);calSel=ymd(new Date())}else{calView=new Date(calView.getFullYear(),calView.getMonth()+n,1);const s=parseYmd(calSel);if(s.getMonth()!==calView.getMonth()||s.getFullYear()!==calView.getFullYear())calSel=ymd(calView)}renderCal();gSync(false)}
+$('#openCal').addEventListener('click',openCal);
+$('#calX').addEventListener('click',closeCal);
+cal.addEventListener('click',e=>{
+  const m=e.target.closest('[data-cm]');if(m){calMove(+m.dataset.cm);return}
+  const d=e.target.closest('[data-day]');if(d){calSel=d.dataset.day;const p=parseYmd(calSel);if(p.getMonth()!==calView.getMonth()){calView=new Date(p.getFullYear(),p.getMonth(),1);gSync(false)}renderCal();$(`#calGrid [data-day="${calSel}"]`)?.focus({preventScroll:true});return}
+  const g=e.target.closest('[data-g]');if(!g)return;const k=g.dataset.g;
+  if(k==='connect')gConnect();else if(k==='sync')gSync(true);
+  else if(k==='id'){store('pri.gc.client','');gTc=null;renderCal()}
+  else if(k==='off'){const t=gcTok();if(t&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(t,()=>{});['pri.gc.tok','pri.gc.ever','pri.gc.cache'].forEach(x=>localStorage.removeItem(x));GC={cals:[],calsAt:0,ev:{}};gErr='';renderCal();renderLive()}});
+cal.addEventListener('submit',e=>{if(e.target.id!=='gcF')return;e.preventDefault();const v=e.target.cid.value.trim();
+  if(/^[\w-]+\.apps\.googleusercontent\.com$/.test(v)){store('pri.gc.client',v);gErr='';gTc=null;gPrep();renderCal()}else{gErr='that doesn\'t look like a client ID. it ends in .apps.googleusercontent.com';renderCal()}});
+cal.addEventListener('keydown',e=>{if(e.target.closest?.('input'))return;
+  if(e.key==='ArrowLeft'&&e.shiftKey){e.preventDefault();calMove(-1);return}
+  if(e.key==='ArrowRight'&&e.shiftKey){e.preventDefault();calMove(1);return}
+  const steps={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key];if(steps&&e.target.closest?.('[data-day]')){e.preventDefault();const p=parseYmd(calSel);p.setDate(p.getDate()+steps);calSel=ymd(p);if(p.getMonth()!==calView.getMonth()){calView=new Date(p.getFullYear(),p.getMonth(),1);gSync(false)}renderCal();$(`#calGrid [data-day="${calSel}"]`)?.focus({preventScroll:true})}});
+setInterval(()=>{if(cal.classList.contains('on')&&!document.hidden)gSync(false)},5*6e4);
 
 /* ---------- notebook ---------- */
 const NKEY='pri.notes.v1';
@@ -1003,10 +1167,11 @@ $('#openFind').addEventListener('click',openFind);
 find.addEventListener('click',e=>{if(e.target===find)closeFind()});
 addEventListener('keydown',e=>{
   const typing=e.target.closest?.('input,textarea,[contenteditable]');
-  if(e.key==='Escape'){if(bk.classList.contains('on'))closeBk();else if(tt.classList.contains('on'))closeTT();else if(find.classList.contains('on'))closeFind();else if(nb.classList.contains('on'))closeNB();else if($('#pal').classList.contains('on'))$('#palBtn').click();return}
-  if(typing||e.ctrlKey||e.metaKey||e.altKey||find.classList.contains('on')||nb.classList.contains('on')||tt.classList.contains('on')||bk.classList.contains('on'))return;
+  if(e.key==='Escape'){if(cal.classList.contains('on'))closeCal();else if(bk.classList.contains('on'))closeBk();else if(tt.classList.contains('on'))closeTT();else if(find.classList.contains('on'))closeFind();else if(nb.classList.contains('on'))closeNB();else if($('#pal').classList.contains('on'))$('#palBtn').click();return}
+  if(typing||e.ctrlKey||e.metaKey||e.altKey||find.classList.contains('on')||nb.classList.contains('on')||tt.classList.contains('on')||bk.classList.contains('on')||cal.classList.contains('on'))return;
   if(e.key==='/'){e.preventDefault();openFind()}
   else if(e.key==='n'){e.preventDefault();openNB();newPage()}
+  else if(e.key==='c'){e.preventDefault();openCal()}
   else if(/^[1-9]$/.test(e.key)){e.preventDefault();jumpTo(+e.key-1)}
 });
 
