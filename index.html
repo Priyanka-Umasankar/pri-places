@@ -47,6 +47,17 @@ button{font:inherit;color:inherit}
 .st:hover .tip,.st:focus-visible .tip{opacity:1}
 
 main{margin-left:78px}
+/* jump bar */
+.jump{position:fixed;left:100px;top:50%;translate:0 -50%;z-index:19;display:grid;gap:1px;padding-left:18px}
+.jump::before{content:"";position:absolute;left:3px;top:12px;bottom:12px;border-left:1.5px dashed color-mix(in srgb,var(--fg) 20%,transparent)}
+.jump button{position:relative;background:none;border:0;padding:4px 0;text-align:left;font:19px/1.1 var(--hand);color:var(--dim);cursor:pointer;white-space:nowrap;transition:color .2s,translate .2s}
+.jump button:hover,.jump button:focus-visible{color:var(--fg);translate:3px 0;outline:none}
+.jump button small{display:inline-block;width:22px;font:12px var(--mono);opacity:.6}
+.jump button[aria-current=true]{color:var(--fg)}
+.jump button[aria-current=true] small{color:var(--red);opacity:1}
+.jump .dot{position:absolute;left:-1px;top:0;width:10px;height:10px;border-radius:50%;background:var(--red);translate:0 -50%;transition:top .45s cubic-bezier(.3,.8,.3,1);box-shadow:0 0 0 4px var(--bg)}
+@media (max-width:1320px){.jump button span{display:none}}
+@media (max-width:900px){.jump{display:none}}
 
 /* ---- clock ---- */
 .clk{position:fixed;top:16px;right:20px;z-index:30;display:flex;align-items:baseline;gap:6px;padding:4px 12px 2px;border:1.5px solid color-mix(in srgb,var(--fg) 22%,transparent);border-radius:6px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(4px);font:48px/1 var(--pix);color:var(--fg);letter-spacing:.02em}
@@ -378,6 +389,7 @@ h1{font:400 clamp(48px,6.4vw,92px)/.95 var(--serif);letter-spacing:-.035em;margi
 <div class="clk" id="clk" role="timer" aria-label="Current time"><span id="ckH"></span><span class="c">:</span><span id="ckM"></span><span class="s" id="ckS"></span><span class="ap" id="ckA"></span></div>
 <div class="clkSub" id="clkSub" aria-live="polite"></div>
 
+<nav class="jump" id="jump" aria-label="Jump to a section"></nav>
 <main id="main">
  <section class="hero" id="top">
   <nav aria-label="Page">
@@ -394,11 +406,11 @@ h1{font:400 clamp(48px,6.4vw,92px)/.95 var(--serif);letter-spacing:-.035em;margi
    <h1>Places I go, things I use</h1>
    <p class="sub" id="greet"></p>
    <p class="sub2" id="todayLine"></p>
-   <p class="hint">press <kbd>/</kbd> to find anything · <kbd>n</kbd> for a new idea page</p>
+   <p class="hint">press <kbd>/</kbd> to find anything · <kbd>n</kbd> for a new idea page · <kbd>1</kbd>–<kbd>8</kbd> to jump</p>
   </div>
  </section>
  <div id="secs"></div>
- <section class="foot">
+ <section class="foot" id="end">
   <div>
    <svg class="qmark" viewBox="0 0 70 60" aria-hidden="true"><g filter="url(#carve)"><path d="M8 52V34C8 18 16 9 30 6l2 7c-8 3-12 8-12 15h10v24zM40 52V34c0-16 8-25 22-28l2 7c-8 3-12 8-12 15h10v24z" fill="#e2513f"/></g></svg>
    <h2 class="quote">You either lose the fear or lose the opportunity.</h2>
@@ -621,7 +633,7 @@ function renderSecs(){
   $('#secs').innerHTML=S.map((s,i)=>`<section class="sec" id="s${i}" data-kind="${s.kind}" aria-label="${esc(s.name)}">${objectHTML(s,i)}
    <div class="side"><div><p class="lbl" data-edit="name" data-i="${i}">${esc(s.name)}</p>${sideList(s,i)}</div>
    <p class="note" data-edit="note" data-i="${i}">${esc(s.note||'')}</p></div></section>`).join('');
-  setEditable();watch();renderLive();
+  setEditable();watch();renderLive();buildJump();
 }
 function render(){renderRail();renderSecs()}
 
@@ -666,6 +678,22 @@ $('#secs').addEventListener('submit',e=>{
 let armed=0;
 $('#reset').addEventListener('click',e=>{const b=e.currentTarget;if(Date.now()-armed>3000){armed=Date.now();b.textContent='sure? this wipes your link changes';setTimeout(()=>b.textContent='put back the starting links',3000);return}
   S=structuredClone(DEF);save();b.textContent='put back the starting links';keep(render)});
+
+/* ---------- jump bar ---------- */
+let JUMPS=[];
+function buildJump(){
+  JUMPS=[{id:'top',n:'top'},...S.map((s,i)=>({id:'s'+i,n:s.name})),{id:'end',n:'the quote'}];
+  $('#jump').innerHTML='<i class="dot" aria-hidden="true"></i>'+JUMPS.map((j,i)=>`<button type="button" data-j="${i}"><small>${String(i+1).padStart(2,'0')}</small><span>${esc(j.n)}</span></button>`).join('');
+  markJump()}
+function jumpTo(i){const j=JUMPS[i];if(!j)return;if(j.id==='top')scrollTo({top:0,behavior:'smooth'});else document.getElementById(j.id)?.scrollIntoView({behavior:'smooth',block:'start'})}
+function markJump(){if(!JUMPS.length)return;let cur=0;const line=innerHeight*.45;
+  JUMPS.forEach((j,i)=>{const el=document.getElementById(j.id);if(el&&el.getBoundingClientRect().top<=line)cur=i});
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=JUMPS.length-1;
+  const bs=$$('#jump button');bs.forEach((b,i)=>b.setAttribute('aria-current',i===cur));
+  const b=bs[cur];if(b)$('#jump .dot').style.top=(b.offsetTop+b.offsetHeight/2)+'px'}
+$('#jump').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b)jumpTo(+b.dataset.j)});
+let jRaf=0;addEventListener('scroll',()=>{if(!jRaf)jRaf=requestAnimationFrame(()=>{jRaf=0;markJump()})},{passive:true});
+addEventListener('resize',markJump);
 
 /* ---------- spotify (direct, no claude) ---------- */
 const REDIR=location.origin+location.pathname;
@@ -961,6 +989,7 @@ addEventListener('keydown',e=>{
   if(typing||e.ctrlKey||e.metaKey||e.altKey||find.classList.contains('on')||nb.classList.contains('on')||tt.classList.contains('on')||bk.classList.contains('on'))return;
   if(e.key==='/'){e.preventDefault();openFind()}
   else if(e.key==='n'){e.preventDefault();openNB();newPage()}
+  else if(/^[1-9]$/.test(e.key)){e.preventDefault();jumpTo(+e.key-1)}
 });
 
 /* ---------- clock + greeting ---------- */
