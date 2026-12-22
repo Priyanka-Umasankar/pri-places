@@ -50,11 +50,12 @@ main{margin-left:78px}
 /* jump bar */
 .jump{position:fixed;left:100px;top:50%;translate:0 -50%;z-index:19;display:grid;gap:1px;padding-left:18px}
 .jump::before{content:"";position:absolute;left:3px;top:12px;bottom:12px;border-left:1.5px dashed color-mix(in srgb,var(--fg) 20%,transparent)}
-.jump button{position:relative;background:none;border:0;padding:4px 0;text-align:left;font:19px/1.1 var(--hand);color:var(--dim);cursor:pointer;white-space:nowrap;transition:color .2s,translate .2s}
+.jump button{position:relative;display:flex;align-items:center;gap:9px;background:none;border:0;padding:4px 0;text-align:left;font:19px/1.1 var(--hand);color:var(--dim);cursor:pointer;white-space:nowrap;transition:color .2s,translate .2s}
 .jump button:hover,.jump button:focus-visible{color:var(--fg);translate:3px 0;outline:none}
-.jump button small{display:inline-block;width:22px;font:12px var(--mono);opacity:.6}
+.jump button .ji{width:21px;height:21px;flex:none;opacity:.75;transition:opacity .2s,color .2s}
+.jump button:hover .ji{opacity:1}
 .jump button[aria-current=true]{color:var(--fg)}
-.jump button[aria-current=true] small{color:var(--red);opacity:1}
+.jump button[aria-current=true] .ji{color:var(--red);opacity:1}
 .jump .dot{position:absolute;left:-1px;top:0;width:10px;height:10px;border-radius:50%;background:var(--red);translate:0 -50%;transition:top .45s cubic-bezier(.3,.8,.3,1);box-shadow:0 0 0 4px var(--bg)}
 @media (max-width:1320px){.jump button span{display:none}}
 @media (max-width:900px){.jump{display:none}}
@@ -681,9 +682,17 @@ $('#reset').addEventListener('click',e=>{const b=e.currentTarget;if(Date.now()-a
 
 /* ---------- jump bar ---------- */
 let JUMPS=[];
+const JI={
+ moon:'<path d="M31 7a17 17 0 1 0 10 27A14 14 0 0 1 31 7z"/><path d="M13 12v4M11 14h4"/>',
+ tag:'<path d="M8 15h24l9 9-9 9H8z"/><circle cx="31" cy="24" r="2.5"/><path d="M14 21h10M14 27h7"/>',
+ vinyl:'<circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="5"/><path d="M24 12a12 12 0 0 1 12 12M12 24a12 12 0 0 0 12 12"/>',
+ ticket:'<path d="M6 14h36v7a3 3 0 0 0 0 6v7H6v-7a3 3 0 0 0 0-6z"/><path d="M30 15v4M30 22v4M30 29v4"/>',
+ quote:'<path d="M10 33v-7c0-7 4-11 10-13M27 33v-7c0-7 4-11 10-13"/><path d="M10 26h8v7h-8zM27 26h8v7h-8z"/>'};
+const KIND_ICON={tag:'tag',board:'clock',due:'due',mac:'pencil',tape:'vinyl',ticket:'ticket',postcard:'page'};
+const jIcon=k=>`<svg class="ji" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${JI[k]||G[k]||G.page}</svg>`;
 function buildJump(){
-  JUMPS=[{id:'top',n:'top'},...S.map((s,i)=>({id:'s'+i,n:s.name})),{id:'end',n:'the quote'}];
-  $('#jump').innerHTML='<i class="dot" aria-hidden="true"></i>'+JUMPS.map((j,i)=>`<button type="button" data-j="${i}"><small>${String(i+1).padStart(2,'0')}</small><span>${esc(j.n)}</span></button>`).join('');
+  JUMPS=[{id:'top',n:'top',k:'moon'},...S.map((s,i)=>({id:'s'+i,n:s.name,k:KIND_ICON[s.kind]})),{id:'end',n:'the quote',k:'quote'}];
+  $('#jump').innerHTML='<i class="dot" aria-hidden="true"></i>'+JUMPS.map((j,i)=>`<button type="button" data-j="${i}" aria-label="${esc(j.n)} (press ${i+1})" title="${esc(j.n)} · ${i+1}">${jIcon(j.k)}<span>${esc(j.n)}</span></button>`).join('');
   markJump()}
 function jumpTo(i){const j=JUMPS[i];if(!j)return;if(j.id==='top')scrollTo({top:0,behavior:'smooth'});else document.getElementById(j.id)?.scrollIntoView({behavior:'smooth',block:'start'})}
 function markJump(){if(!JUMPS.length)return;let cur=0;const line=innerHeight*.45;
