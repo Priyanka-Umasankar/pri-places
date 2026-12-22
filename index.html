@@ -83,7 +83,11 @@ nav .smile{font-size:24px;transform:translateY(-6px)}
 .pal button:hover svg{transform:rotate(-8deg) scale(1.08)}
 .pal button[aria-pressed=true] span{border-bottom:2px solid var(--red)}
 .heroBody{grid-column:2;display:grid;justify-items:center;align-content:center;gap:14px;text-align:center}
-.seal{width:clamp(110px,12vw,150px);animation:thump .9s cubic-bezier(.3,1.5,.5,1) .2s both}
+.seal{width:clamp(96px,8.4vw,124px);flex:none;animation:thump .9s cubic-bezier(.3,1.5,.5,1) .2s both}
+.lockup{display:flex;align-items:center;gap:clamp(26px,3vw,46px);text-align:left}
+.ltxt{display:grid;justify-items:start;gap:12px}
+.ltxt h1{margin:0}
+@media (max-width:700px){.lockup{flex-direction:column;text-align:center}.ltxt{justify-items:center}}
 @keyframes thump{0%{opacity:0;transform:scale(1.6) rotate(-14deg)}60%{opacity:1}100%{transform:scale(1) rotate(0)}}
 h1{font:400 clamp(48px,6.4vw,92px)/.95 var(--serif);letter-spacing:-.035em;margin:12px 0 0;animation:rise .8s ease .5s both}
 .sub{font:24px/1.2 var(--hand);color:var(--dim);margin:0;animation:rise .8s ease .7s both}
@@ -403,10 +407,14 @@ h1{font:400 clamp(48px,6.4vw,92px)/.95 var(--serif);letter-spacing:-.035em;margi
    <div class="pal" id="pal" role="group" aria-label="Colour palettes"></div>
   </nav>
   <div class="heroBody">
-   <svg class="seal" id="seal" viewBox="0 0 120 200" aria-hidden="true"></svg>
-   <h1>Places I go, things I use</h1>
-   <p class="sub" id="greet"></p>
-   <p class="sub2" id="todayLine"></p>
+   <div class="lockup">
+    <svg class="seal" id="seal" viewBox="0 0 120 200" aria-hidden="true"></svg>
+    <div class="ltxt">
+     <h1>Places I go,<br>things I use</h1>
+     <p class="sub" id="greet"></p>
+     <p class="sub2" id="todayLine"></p>
+    </div>
+   </div>
    <p class="hint">press <kbd>/</kbd> to find anything · <kbd>n</kbd> for a new idea page · <kbd>1</kbd>–<kbd>8</kbd> to jump</p>
   </div>
  </section>
