@@ -301,26 +301,33 @@ h1{font:400 clamp(48px,6.4vw,92px)/.95 var(--serif);letter-spacing:-.035em;margi
 .ttbox li small{color:var(--dim);font-size:12px;display:block}
 .ttbox .close{margin-top:16px;background:none;border:1.5px dashed var(--dim);color:var(--fg);font:19px var(--hand);padding:5px 14px;cursor:pointer}
 
-/* object: cassette (spotify) */
-.tape{--from:-4deg;width:min(540px,78vw)}
-.cas{position:relative;aspect-ratio:1.58;background:#262626;border-radius:16px;padding:5.5% 5.5% 0;box-shadow:inset 0 0 0 2px #3a3a3a,inset 0 -40px 60px rgba(0,0,0,.25),0 24px 44px rgba(0,0,0,.4);rotate:2deg;transition:rotate .5s}
-.tape:hover .cas{rotate:0deg}
-.cas::before,.cas::after{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#777,#2b2b2b);top:12px;left:12px;box-shadow:calc(min(540px,78vw) - 35px) 0 0 #555}
-.cas::after{top:auto;bottom:12px}
-.lab{background:var(--paper);color:#1d1d1d;border-radius:6px;height:72%;display:grid;grid-template-rows:auto 1fr;overflow:hidden;position:relative}
-.lab .strip{height:16px;background:var(--red)}
-.lab .ln{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;align-self:start;padding:12px 18px 0}
-.lab img{width:64px;height:64px;object-fit:cover;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.25);rotate:-3deg;display:none}
-.lab img.on{display:block}
-.lab b{display:block;font:400 30px/1 var(--hand);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1.5px solid #b9ad9f;padding-bottom:4px}
-.lab span{display:block;font:20px/1.2 var(--hand);color:#5f5750;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.win{position:absolute;left:24%;right:24%;bottom:27%;height:21%;background:#141414;border-radius:30px;display:flex;align-items:center;justify-content:space-between;padding:0 4%;box-shadow:inset 0 0 0 2px #444}
-.reel{width:15%;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#e9e5dc 0 22deg,#141414 22deg 60deg);box-shadow:0 0 0 3px #e9e5dc;flex:none}
-.tape.on .reel{animation:spin 2.4s linear infinite}
+/* object: record (spotify) */
+.tape{--from:-4deg;width:min(500px,74vw)}
+.vin{position:relative;height:330px}
+.sleeve{position:absolute;left:0;top:10px;width:260px;height:260px;z-index:2;background:var(--paper) center/cover;box-shadow:0 18px 30px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06);display:grid;place-items:center;overflow:hidden}
+.sleeve::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.16),transparent 40%,rgba(0,0,0,.12));pointer-events:none}
+.sleeve .blank{display:grid;place-items:center;text-align:center;color:#1d1d1d;gap:2px}
+.sleeve .blank i{width:120px;height:120px;border-radius:50%;border:1.5px dashed #9b948b;display:block;margin-bottom:8px}
+.sleeve .blank b{font:400 30px/1 var(--serif);letter-spacing:-.02em}
+.sleeve .blank span{font:17px var(--hand);color:#6b645d}
+.tape.art .sleeve .blank{display:none}
+.rec{position:absolute;left:30px;top:20px;width:240px;height:240px;border-radius:50%;z-index:1;transition:left .9s cubic-bezier(.3,.8,.3,1)}
+.rec .disc{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle,transparent 0 46%,rgba(255,255,255,.07) 46.5% 47.5%,transparent 48% 71%,rgba(255,255,255,.06) 71.5% 72.5%,transparent 73%),
+   repeating-radial-gradient(circle,#262626 0 1.2px,#171717 1.2px 2.6px);
+  box-shadow:0 0 0 1.5px color-mix(in srgb,var(--fg) 30%,transparent),0 0 0 8px color-mix(in srgb,var(--fg) 5%,transparent),0 16px 30px rgba(0,0,0,.6),inset 0 0 0 5px #121212}
+.rec .disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 35deg,rgba(255,255,255,.16) 55deg,transparent 75deg 215deg,rgba(255,255,255,.11) 235deg,transparent 255deg)}
+.rec .spin{position:absolute;inset:0;border-radius:50%;animation:spin 1.8s linear infinite;animation-play-state:paused}
+.tape.on .rec .spin{animation-play-state:running}
+.rec .lbl{position:absolute;inset:33%;border-radius:50%;background:var(--red) center/cover;box-shadow:0 0 0 2px #0b0b0b}
+.rec .lbl::after{content:"";position:absolute;inset:44%;border-radius:50%;background:#0b0b0b;box-shadow:0 0 0 1px #444}
+.tape.out .rec{left:205px}
 @keyframes spin{to{rotate:360deg}}
-.tbar{flex:1;margin:0 6%;height:5px;background:#333;border-radius:3px;overflow:hidden}
-.tbar i{display:block;height:100%;width:0;background:var(--red);transition:width 1s linear}
-.cfoot{position:absolute;left:0;right:0;bottom:0;height:22%;display:flex;justify-content:space-between;align-items:center;padding:0 9%;font:26px var(--pix);letter-spacing:.12em;color:#8b8780;clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);background:#1f1f1f}
+.arm{position:absolute;left:400px;top:4px;width:70px;height:220px;z-index:3;transform-origin:52px 22px;rotate:-16deg;transition:rotate 1s ease}
+.tape.on .arm{rotate:calc(6deg + var(--p,0) * 14deg)}
+.vin .cap2{position:absolute;left:0;top:284px;width:100%}
+.vin .cap2 b{display:block;font:400 34px/1 var(--serif);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vin .cap2 span{font:19px var(--hand);color:var(--dim)}
 .side .tps b{display:block;font:29px/1.05 var(--hand);color:var(--red);font-weight:400;overflow-wrap:anywhere}
 .side .tps span{display:block;font:18px/1.3 var(--hand);color:var(--dim);margin-top:4px}
 .side .tps code{font:12px var(--mono);color:var(--fg);word-break:break-all}
@@ -595,7 +602,7 @@ function objectHTML(s,i){
   if(s.kind==='tag')return `<div class="obj tagw"><svg class="string" viewBox="0 0 180 260" aria-hidden="true"><path d="M72 0C82 40 30 66 46 104S112 118 86 84 36 150 56 212" fill="none" stroke="#8d8a88" stroke-width="5" stroke-linecap="round"/><path d="M56 212q4 14 10 26" fill="none" stroke="#5c5957" stroke-width="5" stroke-linecap="round"/></svg><div class="back"></div><div class="card"><div class="hole"></div><div class="care" aria-hidden="true">${care}</div><h3 data-edit="title" data-i="${i}">${t}</h3><p data-edit="desc" data-i="${i}">${esc(s.desc||'')}</p><div class="barc" aria-hidden="true">${bars(hash(s.name))}</div><span>PRI${String(hash(s.name)).slice(0,9)}</span></div></div>`;
   if(s.kind==='ticket')return `<div class="obj ticket"><div class="art" aria-hidden="true">${moonArt}</div><div class="txt"><p data-edit="desc" data-i="${i}">${esc(s.desc||'')}</p><div><div class="adm">ADMIT 1</div><div class="ys">Your ticket to switch off</div><div class="rs">Row ${esc((s.name[0]||'S').toUpperCase())}0 Seat ${String(s.links.length).padStart(2,'0')}</div></div><div class="big" data-edit="title" data-i="${i}">${t}</div><div class="yr">${String(new Date().getFullYear()).slice(2)}</div></div></div>`;
   if(s.kind==='board')return `<div class="obj board"><div class="bh"><b data-edit="title" data-i="${i}">${t}</b><span id="bDay"></span></div><div class="cols" aria-hidden="true"><span>TIME</span><span>CLASS</span><span>ROOM</span><span>STATUS</span></div><div class="rows" id="bRows"></div></div>`;
-  if(s.kind==='tape')return `<div class="obj tape" id="tape"><div class="cas"><div class="lab"><div class="strip"></div><div class="ln"><img id="tpArt" alt=""><div><b id="tpT">nothing playing</b><span id="tpA">put something on</span></div></div></div><div class="win"><i class="reel"></i><div class="tbar"><i id="tpBar"></i></div><i class="reel"></i></div><div class="cfoot"><span>A</span><span>C-60</span></div></div></div>`;
+  if(s.kind==='tape')return `<div class="obj tape" id="tape"><div class="vin"><div class="rec"><div class="disc"></div><div class="spin"><div class="lbl" id="tpLbl"></div></div></div><div class="sleeve" id="tpSl"><div class="blank"><i></i><b>side a</b><span>nothing on the turntable</span></div></div><svg class="arm" viewBox="0 0 70 220" aria-hidden="true"><circle cx="52" cy="22" r="16" fill="#2a2a2a" stroke="#666" stroke-width="2"/><circle cx="52" cy="22" r="6" fill="#999"/><path d="M52 22 L44 170 L30 196" fill="none" stroke="#d8d3c9" stroke-width="5" stroke-linecap="round"/><rect x="18" y="190" width="22" height="16" rx="2" transform="rotate(-25 29 198)" fill="#d8d3c9"/></svg><div class="cap2"><b id="tpT">nothing playing</b><span id="tpA">put something on</span></div></div></div>`;
   if(s.kind==='due')return `<div class="obj due"><div class="dh"><b data-edit="title" data-i="${i}">${t}</b><span>things to hand in, oldest stamp first</span></div><ul class="drows" id="dRows"></ul><p class="dfoot">click a line once it's handed in</p></div>`;
   if(s.kind==='mac'){const ps=sortedPages();const rec=ps.slice(0,3).map(p=>`<div class="rec">› ${esc(p.t||'untitled')}</div>`).join('');
     return `<div class="obj mac" role="button" tabindex="0" aria-label="Open your ideas notebook" data-open-nb="1"><div class="body"><div class="bezel"><div class="screen"><h3 data-edit="title" data-i="${i}">${t}</h3><div class="typed" data-type="${ps.length} page${ps.length===1?'':'s'}. click to open"></div>${rec}</div></div><div class="chin"><div class="leds"><i></i><i></i><i></i></div><div class="slot"></div></div></div><div class="base"></div></div>`}
@@ -693,9 +700,9 @@ async function spPoll(){if(document.hidden||inSandbox)return renderTape();const 
   }catch(e){spState={err:'couldn\'t reach spotify'}}
   renderTape()}
 function renderTape(){const tp=$('#tape'),side=$('#tpSide');if(!tp)return;const st=spState,live=!!st.t;
-  tp.classList.toggle('on',live&&st.on);
+  tp.classList.toggle('on',live&&st.on);tp.classList.toggle('out',live);
   $('#tpT').textContent=live?st.t:'nothing playing';$('#tpA').textContent=live?(st.on?st.a:st.a+' · paused'):(spTok()?'put something on':'not connected yet');
-  const img=$('#tpArt');if(live&&st.img){if(img.src!==st.img)img.src=st.img;img.classList.add('on')}else img.classList.remove('on');
+  const art=live&&st.img?`url("${st.img}")`:'';if(tp.dataset.art!==art){tp.dataset.art=art;$('#tpSl').style.backgroundImage=art;$('#tpLbl').style.backgroundImage=art;tp.classList.toggle('art',!!art)}
   tapeBar();
   if(!side)return;let h='';
   if(inSandbox)h=`<b>on your own copy</b><span>spotify connects on the github version of this page, not inside claude.</span>`;
@@ -704,8 +711,9 @@ function renderTape(){const tp=$('#tape'),side=$('#tpSide');if(!tp)return;const 
   else if(live)h=`<b>${esc(st.t)}</b><span>${esc(st.a)}${st.on?'':' · paused'}</span>${st.u?`<p><a href="${esc(st.u)}" target="_blank" rel="noopener">open in spotify ↗</a></p>`:''}<button type="button" class="lnk" data-sp="off">disconnect</button>`;
   else h=`<b>${st.err?'hmm':'quiet in here'}</b><span>${st.err?esc(st.err):'nothing playing on your spotify right now'}</span><button type="button" class="lnk" data-sp="off">disconnect</button>`;
   if(side.dataset.h!==h){side.innerHTML=h;side.dataset.h=h}}
-function tapeBar(){const b=$('#tpBar');if(!b)return;const st=spState;if(!st.t){b.style.width='0';return}
-  const p=st.on?st.p+(Date.now()-st.at):st.p;b.style.width=Math.min(100,p/st.d*100)+'%';
+function tapeBar(){const tp=$('#tape');if(!tp)return;const st=spState;if(!st.t){tp.style.setProperty('--p',0);return}
+  const p=st.on?st.p+(Date.now()-st.at):st.p,ms=x=>{x=Math.max(0,Math.floor(x/1000));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+  tp.style.setProperty('--p',Math.min(1,p/st.d));$('#tpA').textContent=`${st.a}${st.on?'':' · paused'} · ${ms(Math.min(p,st.d))} / ${ms(st.d)}`;
   if(st.on&&p>=st.d+1500&&!spPoll.soon){spPoll.soon=1;setTimeout(()=>{spPoll.soon=0;spPoll()},800)}}
 setInterval(tapeBar,1000);setInterval(spPoll,12000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)spPoll()});
